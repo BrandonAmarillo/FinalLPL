@@ -1,4 +1,4 @@
-package com.example.orders;
+package com.example.orders.models;
 
 public class Order {
     private double subtotal;

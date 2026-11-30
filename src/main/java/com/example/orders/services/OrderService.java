@@ -1,4 +1,9 @@
-package com.example.orders;
+package com.example.orders.services;
+
+import com.example.orders.models.CreditCardPayment;
+import com.example.orders.models.EmailNotification;
+import com.example.orders.models.Order;
+import com.example.orders.repository.OrderRepository;
 
 public class OrderService {
 

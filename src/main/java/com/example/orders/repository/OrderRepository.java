@@ -1,4 +1,6 @@
-package com.example.orders;
+package com.example.orders.repository;
+
+import com.example.orders.models.Order;
 
 /**
  * OrderRepository

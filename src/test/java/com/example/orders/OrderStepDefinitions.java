@@ -7,6 +7,9 @@ import io.cucumber.java.en.Then;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.example.orders.models.Order;
+import com.example.orders.services.OrderService;
+
 
 public class OrderStepDefinitions {
 
@@ -20,9 +23,7 @@ public class OrderStepDefinitions {
         orderService = new OrderService();
         order = new Order(subtotal);
     }
-    // Problema con el método process debido a que los datos están hardcodeados y esto inclumple, 
-    // según Uncle Bob en el libro Clean Code, la regla de que los métodos deben recibir todos los 
-    // datos necesarios para su ejecución a través de parámetros, en lugar de depender de valores internos o hardcodeados.
+
     @When("proceso el pedido")
     public void procesoElPedido() {
         finalAmount = orderService.calculateTotal(order);
