@@ -2,9 +2,6 @@ package com.example.orders.repository;
 
 import com.example.orders.models.Order;
 
-/**
- * OrderRepository
- */
 public class OrderRepository {
 
     public void save(Order order) {

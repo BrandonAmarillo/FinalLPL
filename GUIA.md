@@ -345,11 +345,23 @@ public boolean process(Order order, String customerType,
 Para cumplir estrictamente DIP, el contrato puede ser una interfaz `OrderValidator` y una implementación concreta separada.
 
 ### Verificación
+#### 4.1 Agregar el .feature de fallos de pedidos
 
-Un pedido nulo o con subtotal menor o igual que cero debe lanzar:
+```
+Feature: Fallos de pedidos 
+    Scenario: Rechazar un método de pago desconocido
+    Given un pedido con un subtotal de 1000
+    And el cliente es REGULAR
+    And el método de pago es UNKNOWN
+    When proceso el pedido
+    Then debe producirse una excepción por método de pago inválido
 
-```text
-Pedido inválido
+  Scenario: Rechazar un pedido con subtotal inválido
+    Given un pedido con un subtotal de 0
+    And el cliente es REGULAR
+    And el método de pago es CREDIT_CARD
+    When proceso el pedido
+    Then debe producirse una excepción por pedido inválido
 ```
 
 **Explicación oral:** validar un pedido es una responsabilidad independiente. `OrderService` pregunta al validador si el pedido es válido y no conoce sus reglas internas.
