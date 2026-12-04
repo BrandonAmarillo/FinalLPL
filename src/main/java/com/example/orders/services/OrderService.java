@@ -38,8 +38,7 @@ public class OrderService {
         }
 
         // SRP: notificación
-        EmailNotification notification =
-                new EmailNotification();
+        EmailNotification notification = new EmailNotification();
 
         notification.send("Pedido procesado");
 
